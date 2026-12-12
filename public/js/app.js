@@ -7,7 +7,7 @@ let busy=false,attachment=null,aborter=null,token=localStorage.getItem('fgpt-tok
 const rules=()=>localStorage.getItem(RULES_KEY)||'';
 function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),4200);}
 function setStatus(state,label){const el=$('#serviceStatus');el.className='status '+state;el.innerHTML='<i></i>'+label;}
-function addActions(row,message){if(message.role!=='assistant')return;const actions=document.createElement('div');actions.className='message-actions';const copy=document.createElement('button');copy.textContent='▢ Copy';copy.onclick=async()=>{try{await navigator.clipboard.writeText(message.content||'');toast('Answer copied.');}catch{toast('Copy is unavailable in this browser.');}};actions.append(copy);row.append(actions);}
+function addActions(row,message){if(message.role!=='assistant')return;const actions=document.createElement('div');actions.className='message-actions';const copy=document.createElement('button');copy.textContent='▢ Copy';copy.onclick=async()=>{try{await navigator.clipboard.writeText(message.content||'');toast('Answer copied.');}catch{toast('Copy is unavailable in this browser.');}};actions.append(copy);const bubble=row.querySelector('.bubble');if(bubble)bubble.append(actions);else row.append(actions);}
 function draw(){
  const chat=store.current(),messages=chat?.messages||[];
  $('#messages').replaceChildren();
