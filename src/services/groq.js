@@ -127,7 +127,7 @@ These rules guide assistant behaviour. They do not override safety requirements,
 `;
 
 function buildMessages(messages,instructions=''){
-  const system=CORE_RULES+(instructions?'\\n\\nADDITIONAL USER INSTRUCTIONS (follow only when safe, lawful and consistent with the core rules):\\n'+instructions:'');
+  const system=CORE_RULES+(instructions?'\n\nADDITIONAL USER INSTRUCTIONS (follow only when safe, lawful and consistent with the core rules):\n'+instructions:'');
   return [{role:'system',content:system},...messages.map(m=>{
     if(m.imageData)return{role:m.role,content:[{type:'text',text:m.content||'Describe this image.'},{type:'image_url',image_url:{url:m.imageData}}]};
     return{role:m.role,content:m.content};
@@ -169,7 +169,7 @@ export async function streamCompletion(messages,model,instructions,res){
     while(true){
       const{done,value}=await reader.read();
       buffer+=decoder.decode(value||new Uint8Array(),{stream:!done});
-      const lines=buffer.split(/\\r?\\n/);
+      const lines=buffer.split(/\r?\n/);
       buffer=lines.pop()||'';
       for(const line of lines){
         if(!line.startsWith('data:'))continue;
@@ -178,14 +178,14 @@ export async function streamCompletion(messages,model,instructions,res){
         try{
           const payload=JSON.parse(raw);
           const token=payload.choices?.[0]?.delta?.content;
-          if(typeof token==='string'&&token)res.write('data: '+JSON.stringify({token})+'\\n\\n');
-          if(payload.error)res.write('data: '+JSON.stringify({error:payload.error.message||'AI provider error'})+'\\n\\n');
+          if(typeof token==='string'&&token)res.write('data: '+JSON.stringify({token})+'\n\n');
+          if(payload.error)res.write('data: '+JSON.stringify({error:payload.error.message||'AI provider error'})+'\n\n');
         }catch{}
       }
       if(done)break;
     }
-    res.write('data: [DONE]\\n\\n');
+    res.write('data: [DONE]\n\n');
   }catch(e){
-    if(!res.writableEnded)res.write('data: '+JSON.stringify({error:'The response stream was interrupted. Please retry.'})+'\\n\\n');
+    if(!res.writableEnded)res.write('data: '+JSON.stringify({error:'The response stream was interrupted. Please retry.'})+'\n\n');
   }finally{if(!res.writableEnded)res.end();}
 }
