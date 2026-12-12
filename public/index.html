@@ -1,1 +1,66 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#212121"><title>Faceless GPT</title><link rel="icon" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/style.css"></head><body><div class="layout"><aside id="sidebar"><div class="brand"><b>F</b> Faceless GPT <button id="close" class="mobile">×</button></div><button id="newChat" class="new">＋ New chat</button><small class="label">RECENT</small><div id="history"></div><div class="profile"><b>FT</b><span>Faceless Tech<small>Personal workspace</small></span></div></aside><main><header><button id="open" class="mobile">☰</button><strong class="mobile">Faceless GPT</strong><select id="model"><option value="">Groq default</option><option value="llama-3.3-70b-versatile">Llama 3.3 70B</option><option value="meta-llama/llama-4-scout-17b-16e-instruct">Llama 4 Scout Vision</option></select><span class="online">● Online</span><button id="loginOpen" class="headbtn">Sign in</button></header><section id="chat"><div id="welcome"><div class="mark">F</div><h1>What can I help with?</h1><p>Ask anything, explore an idea, or create something new.</p><div class="suggestions"><button data-prompt="Explain a difficult topic in simple terms">✳ <b>Learn something</b><small>Break down complex topics</small></button><button data-prompt="Give me five creative project ideas I can build">⌘ <b>Build a project</b><small>Turn ideas into reality</small></button><button data-prompt="Write a professional message for my business">✎ <b>Write anything</b><small>Messages, notes and plans</small></button><button data-prompt="Generate an image of a futuristic African city at sunset">▧ <b>Create an image</b><small>Bring a visual idea to life</small></button></div></div><div id="messages"></div></section><footer><div id="attachmentPreview"></div><div class="composer"><textarea id="prompt" rows="1" placeholder="Message Faceless GPT"></textarea><div class="tools"><div><button id="attach">＋ Attach</button><input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden><button id="image">▧ Image</button><button id="search">⌕ Search</button><button id="calc">∑ Code</button><button id="mic">🎙 Voice input</button><button id="speak">🔊 Read answer</button><span>Groq AI</span></div><button id="send" class="send">↑</button></div></div><small>Faceless GPT can make mistakes. Check important information.</small></footer></main></div><dialog id="authDialog"><form id="authForm"><h2>Sign in to Faceless GPT</h2><input id="email" type="email" placeholder="Email address" required><input id="password" type="password" placeholder="Password (8+ characters)" minlength="8" required><div class="authactions"><button type="button" id="signup">Create account</button><button type="submit">Sign in</button><button type="button" id="authClose">Cancel</button></div><p id="authMessage"></p></form></dialog><div id="toast"></div><script type="module" src="/js/app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#212121"><meta name="description" content="Faceless GPT — your AI workspace for thinking, writing and creating.">
+<title>Faceless GPT</title><link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+<aside id="sidebar" class="sidebar">
+  <div class="sidebar-top"><a class="brand" href="/"><span class="brand-mark">F</span><span>Faceless <b>GPT</b></span></a><button id="closeSidebar" class="icon-btn mobile-only" aria-label="Close menu">×</button></div>
+  <button id="newChat" class="new-chat"><span>＋</span> New chat <kbd>⌘ K</kbd></button>
+  <div class="side-section"><div class="section-label">YOUR WORKSPACE</div><button id="explore" class="side-link"><span>✧</span> Explore</button><button id="openRules" class="side-link"><span>⚙</span> Personalization</button><button id="exportAll" class="side-link"><span>⇩</span> Export chats</button></div>
+  <div class="history-heading"><span>Recent chats</span><button id="clearHistory" class="quiet-btn" title="Clear local history">Clear</button></div>
+  <div id="history" class="history-list"></div>
+  <div class="sidebar-bottom"><div class="account-card"><div class="avatar">FT</div><div class="account-meta"><b>Faceless Tech</b><small id="accountState">Personal workspace</small></div><button id="loginOpen" class="account-action">↗</button></div><div class="sidebar-foot">Faceless GPT <span>•</span> Built by Faceless Tech</div></div>
+</aside>
+<div id="scrim" class="scrim"></div>
+<main class="main">
+  <header class="topbar">
+    <div class="top-left"><button id="openSidebar" class="icon-btn" aria-label="Open menu">☰</button><div class="mobile-brand">Faceless GPT</div><div class="model-wrap"><span class="model-spark">✳</span><select id="model" aria-label="AI model"><option value="">Groq default</option><option value="llama-3.3-70b-versatile">Llama 3.3 70B</option><option value="meta-llama/llama-4-scout-17b-16e-instruct">Llama 4 Scout Vision</option></select><span class="chevron">⌄</span></div></div>
+    <div class="top-actions"><span id="serviceStatus" class="status"><i></i> Checking service</span><button id="themeToggle" class="icon-btn" title="Toggle theme">☼</button><button id="topLogin" class="sign-in">Sign in</button></div>
+  </header>
+  <section id="chat" class="chat-scroll">
+    <div id="welcome" class="welcome">
+      <div class="welcome-orb"><span>F</span><i></i></div>
+      <div class="eyebrow">YOUR AI WORKSPACE</div>
+      <h1>What can I help you<br class="desktop-break"> <em>create today?</em></h1>
+      <p>Think bigger. Build faster. Ask anything.</p>
+      <div class="prompt-grid">
+        <button class="prompt-card" data-prompt="Explain a difficult topic in simple terms, with examples."><span class="prompt-icon purple">✧</span><b>Learn something</b><small>Make complex ideas simple</small><span class="card-arrow">↗</span></button>
+        <button class="prompt-card" data-prompt="Help me plan and build a useful software project."><span class="prompt-icon blue">⌘</span><b>Build a project</b><small>Turn an idea into a plan</small><span class="card-arrow">↗</span></button>
+        <button class="prompt-card" data-prompt="Write a polished, professional message for my business."><span class="prompt-icon orange">✎</span><b>Write anything</b><small>Messages, notes and stories</small><span class="card-arrow">↗</span></button>
+        <button class="prompt-card" data-prompt="Give me a creative image prompt for a futuristic African city at sunset."><span class="prompt-icon green">▧</span><b>Create an idea</b><small>Explore something original</small><span class="card-arrow">↗</span></button>
+      </div>
+    </div>
+    <div id="messages" class="messages"></div>
+  </section>
+  <footer class="composer-area">
+    <div id="attachmentPreview" class="attachment-preview"></div>
+    <div class="composer">
+      <textarea id="prompt" rows="1" placeholder="Message Faceless GPT…" aria-label="Message Faceless GPT"></textarea>
+      <div class="composer-bottom">
+        <div class="composer-tools">
+          <button id="attach" class="tool-btn" title="Attach image">＋ <span>Attach</span></button><input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+          <button id="image" class="tool-btn" title="Generate image">▧ <span>Image</span></button>
+          <button id="search" class="tool-btn" title="Search Wikipedia">⌕ <span>Search</span></button>
+          <button id="calc" class="tool-btn" title="Calculate">∑ <span>Math</span></button>
+          <button id="mic" class="tool-btn" title="Voice input">♩ <span>Voice</span></button>
+          <button id="openRulesComposer" class="tool-btn rules-shortcut" title="Custom instructions">⚙ <span>Rules</span></button>
+        </div>
+        <div class="send-area"><span id="modelHint">Groq AI</span><button id="stop" class="stop-btn" hidden title="Stop generating">■</button><button id="send" class="send-btn" aria-label="Send message">↑</button></div>
+      </div>
+    </div>
+    <div class="composer-note">Faceless GPT can make mistakes. Verify important information.</div>
+  </footer>
+</main>
+</div>
+<dialog id="authDialog" class="modal"><form id="authForm" class="modal-content"><button type="button" class="modal-close" id="authClose">×</button><div class="modal-symbol">F</div><h2>Welcome to Faceless GPT</h2><p class="modal-subtitle">Sign in to sync your conversations across devices.</p><label for="email">Email address</label><input id="email" type="email" placeholder="you@example.com" required><label for="password">Password</label><input id="password" type="password" placeholder="At least 8 characters" minlength="8" required><div class="modal-actions"><button type="button" id="signup" class="secondary-btn">Create account</button><button type="submit" class="primary-btn">Sign in</button></div><p id="authMessage" class="form-message"></p></form></dialog>
+<dialog id="rulesDialog" class="modal"><form id="rulesForm" class="modal-content"><button type="button" class="modal-close" id="rulesClose">×</button><div class="modal-symbol">⚙</div><h2>Personalization</h2><p class="modal-subtitle">Set rules for how Faceless GPT should respond. These instructions are sent with your chat requests.</p><label for="instructions">Custom instructions</label><textarea id="instructions" class="rules-input" maxlength="4000" placeholder="Example: Explain things step by step. Use simple English. When writing code, provide complete files and explain where to put them."></textarea><div class="rules-footer"><small id="rulesCount">0 / 4000</small><button type="button" id="clearRules" class="secondary-btn">Clear</button><button type="submit" class="primary-btn">Save rules</button></div><p class="form-message">Your rules are saved in this browser and applied to new AI requests.</p></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/js/app.js"></script>
+</body></html>
