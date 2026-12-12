@@ -1,0 +1,1 @@
+export function shortcuts(onNew){addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();onNew();}});}

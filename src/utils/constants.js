@@ -1,0 +1,1 @@
+export const APP_NAME='Faceless GPT';export const MAX_CHAT_MESSAGES=40;

@@ -1,0 +1,1 @@
+const K='faceless-gpt-settings';export const settings={get(){try{return JSON.parse(localStorage.getItem(K)||'{}');}catch{return{};}},set(v){localStorage.setItem(K,JSON.stringify(v));}};

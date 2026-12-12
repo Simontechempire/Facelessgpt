@@ -1,0 +1,1 @@
+export async function enableNotifications(){if(!('Notification'in window))return false;return(await Notification.requestPermission())==='granted';}

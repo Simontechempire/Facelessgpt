@@ -1,0 +1,1 @@
+export const IMAGE_HINT='Create a vivid, detailed image based on this description: ';

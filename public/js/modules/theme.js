@@ -1,0 +1,1 @@
+export function setTheme(name='dark'){document.documentElement.dataset.theme=name;}

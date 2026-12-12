@@ -1,0 +1,1 @@
+import{Router}from'express';const r=Router();r.get('/',(q,s)=>s.json({ok:true,name:process.env.APP_NAME||'Faceless GPT',time:new Date().toISOString()}));export default r;

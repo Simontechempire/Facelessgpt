@@ -1,0 +1,1 @@
+export function speak(text){if(!window.speechSynthesis)return false;speechSynthesis.speak(new SpeechSynthesisUtterance(text));return true;}

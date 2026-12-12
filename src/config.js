@@ -1,0 +1,1 @@
+export const config={name:process.env.APP_NAME||'Faceless GPT',key:process.env.GROQ_API_KEY||'',base:process.env.GROQ_BASE_URL||'https://api.groq.com/openai/v1',model:process.env.GROQ_MODEL||'openai/gpt-oss-120b'};

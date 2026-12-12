@@ -1,0 +1,1 @@
+export const cleanText=(v,max=1200)=>String(v??'').trim().slice(0,max);

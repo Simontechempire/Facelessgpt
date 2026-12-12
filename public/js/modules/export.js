@@ -1,0 +1,1 @@
+export function exportChat(chat){const u=URL.createObjectURL(new Blob([JSON.stringify(chat,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='faceless-gpt-chat.json';a.click();URL.revokeObjectURL(u);}

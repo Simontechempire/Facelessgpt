@@ -1,0 +1,1 @@
+export const truncate=(s,n=40)=>s.length>n?s.slice(0,n-1)+'…':s;

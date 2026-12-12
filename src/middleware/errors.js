@@ -1,0 +1,1 @@
+export function notFound(q,s){s.status(404).json({error:'Not found'});}export function errors(e,q,s,n){console.error(e);s.status(e.status||500).json({error:e.status?e.message:'The server could not complete that request. Please try again.'});}

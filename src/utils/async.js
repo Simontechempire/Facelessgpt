@@ -1,0 +1,1 @@
+export const asyncRoute=fn=>(q,s,n)=>Promise.resolve(fn(q,s,n)).catch(n);

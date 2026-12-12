@@ -1,0 +1,1 @@
+export async function health(){const r=await fetch('/api/health');return r.json();}

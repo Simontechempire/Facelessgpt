@@ -1,0 +1,1 @@
+export async function createImage(prompt,width=1024,height=1024){const w=Math.min(1536,Math.max(512,Number(width)||1024)),h=Math.min(1536,Math.max(512,Number(height)||1024)),seed=Math.floor(Math.random()*1e9);return{imageUrl:'https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt)+'?width='+w+'&height='+h+'&seed='+seed+'&nologo=true',provider:'Pollinations'};}

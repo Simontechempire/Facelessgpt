@@ -1,0 +1,1 @@
+export const copy=async text=>navigator.clipboard.writeText(text);

@@ -1,0 +1,1 @@
+export const MAX_MESSAGES=40;export const MAX_PROMPT=18000;

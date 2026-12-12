@@ -1,0 +1,1 @@
+import{Router}from'express';import{config}from'../config.js';const r=Router();r.get('/',(q,s)=>s.json({models:[{id:config.model,name:'Groq default'},{id:'llama-3.3-70b-versatile',name:'Llama 3.3 70B (if enabled)'}]}));export default r;
