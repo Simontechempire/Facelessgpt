@@ -39,7 +39,9 @@ async function send(){
  const pending=document.createElement('article');pending.className='message assistant';const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent='Thinking…';pending.append(bubble);$('#messages').append(pending);
  let answer='';
  try{
-  await api.stream(chat.messages.slice(-40),$('#model').value,rules(),part=>{answer+=part;bubble.textContent=answer;$('#chat').scrollTop=$('#chat').scrollHeight;},aborter.signal);
+  const outgoing=chat.messages.slice(-40).filter(m=>m&&['user','assistant'].includes(m.role)&&typeof m.content==='string').map(m=>({role:m.role,content:m.content,...(m.role==='user'&&typeof m.imageData==='string'?{imageData:m.imageData}:{})}));
+  if(!outgoing.some(m=>m.role==='user'))throw new Error('Your message could not be prepared. Start a new chat and try again.');
+  await api.stream(outgoing,$('#model').value,rules(),part=>{answer+=part;bubble.textContent=answer;$('#chat').scrollTop=$('#chat').scrollHeight;},aborter.signal);
   pending.remove();
   if(answer.trim())store.add({role:'assistant',content:answer});
   else throw new Error('The AI returned an empty response. Check your selected model.');
